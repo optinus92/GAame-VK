@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#0d0b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
+  <title>Хроники Хаоса — Отряд рыцаря</title>
+  <script type="module" crossorigin src="./assets/index-CBkaxMpT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DN5Sd1H8.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ═══════════ ЭКРАН: ЦИТАДЕЛЬ (главный хаб) ═══════════ -->
+    <section id="screen-hub" class="screen active">
+      <canvas id="hub-canvas"></canvas>
+
+      <header class="hub-top">
+        <div class="hub-player">
+          <div class="hub-avatar">👑</div>
+          <div class="hub-player-info">
+            <div class="hub-player-name">
+              <b id="hub-name">Платон</b>
+              <span id="hub-vip" class="vip-badge">VIP 0</span>
+            </div>
+            <div class="hub-player-sub">
+              Уровень <b id="hub-level">1</b> · ⚡ Мощь <b id="hub-power">0</b>
+            </div>
+          </div>
+        </div>
+        <div class="hub-currencies">
+          <div class="hub-chip" title="Золото">💰 <b id="hub-gold-value">0</b></div>
+          <div class="hub-chip" title="Кристаллы">💎 <b id="hub-crystal-value">0</b></div>
+          <div class="hub-chip" title="Осколки">🔹 <b id="hub-shard-value">0</b></div>
+          <div class="hub-chip hub-energy-chip" title="Энергия">
+            ⚡ <b id="hub-energy-value">120/120</b>
+            <span class="energy-bar"><span id="hub-energy-fill"></span></span>
+          </div>
+        </div>
+      </header>
+
+      <div id="hub-zones">
+        <button id="zone-portal" class="hub-zone zone-portal" type="button">
+          <span class="zone-ring"></span>
+          <span class="zone-label">⚔️ Кампания</span>
+        </button>
+        <button id="zone-altar" class="hub-zone zone-altar" type="button">
+          <span class="zone-ring"></span>
+          <span class="zone-label">🎁 Призыв героев</span>
+        </button>
+        <button id="zone-shop" class="hub-zone zone-shop" type="button">
+          <span class="zone-ring"></span>
+          <span class="zone-label">🏪 Магазин</span>
+        </button>
+      </div>
+
+      <footer class="hub-menu">
+        <button id="hub-btn-heroes" class="hub-menu-btn" type="button">
+          <span class="hub-menu-ico">🎖️</span><span>Герои</span>
+        </button>
+        <button id="hub-btn-campaign" class="hub-menu-btn" type="button">
+          <span class="hub-menu-ico">⚔️</span><span>Кампания</span>
+        </button>
+        <button id="hub-btn-summon" class="hub-menu-btn" type="button">
+          <span class="hub-menu-ico">🎁</span><span>Призыв</span>
+        </button>
+        <button id="hub-btn-shop" class="hub-menu-btn" type="button">
+          <span class="hub-menu-ico">🏪</span><span>Магазин</span>
+        </button>
+      </footer>
+    </section>
+
+    <!-- ═══════════ ЭКРАН: КАМПАНИЯ ═══════════ -->
+    <section id="screen-campaign" class="screen">
+      <header class="screen-header">
+        <button id="campaign-back" class="back-btn" type="button" aria-label="В город">←</button>
+        <div class="screen-title">
+          <b>Глава 1 · Земли Хаоса</b>
+          <span id="campaign-progress" class="screen-title-sub">0 / 8</span>
+        </div>
+        <button id="campaign-freeplay" class="freeplay-btn" type="button" title="Свободный бой">🌊</button>
+      </header>
+
+      <div id="campaign-map"></div>
+
+      <div class="campaign-bottom">
+        <div id="stage-detail"></div>
+        <button id="btn-fight" class="action-btn primary big" type="button">⚔️ В бой!</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ ЭКРАН: ПРИЗЫВ ═══════════ -->
+    <section id="screen-summon" class="screen">
+      <header class="screen-header">
+        <button id="summon-back" class="back-btn" type="button" aria-label="В город">←</button>
+        <div class="screen-title"><b>Призыв героев</b></div>
+        <div class="screen-header-spacer"></div>
+      </header>
+
+      <div class="summon-body">
+        <div id="chest-normal" class="chest-card" role="button" tabindex="0">
+          <div class="chest-art chest-art-normal">🧰</div>
+          <b class="chest-title">Обычный сундук</b>
+          <span id="normal-chest-sub" class="chest-sub">500 золота или бесплатно раз в минуту</span>
+          <div class="chest-actions">
+            <button id="normal-free-btn" class="action-btn small" type="button">🎁 Бесплатно</button>
+            <button id="normal-gold-btn" class="action-btn small" type="button">💰 500</button>
+          </div>
+        </div>
+
+        <div id="chest-heroic" class="chest-card chest-card-heroic" role="button" tabindex="0">
+          <div class="chest-art chest-art-heroic">👑</div>
+          <b class="chest-title">Героический сундук</b>
+          <span id="heroic-chest-sub" class="chest-sub">50 кристаллов или «реклама»</span>
+          <div class="chest-actions">
+            <button id="heroic-crystal-btn" class="action-btn small" type="button">💎 50</button>
+            <button id="heroic-ad-btn" class="action-btn small" type="button">📺 Реклама</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ЭКРАН: БОЙ ═══════════ -->
+    <section id="screen-battle" class="screen">
+      <header id="hud">
+        <button id="btn-back-city" class="back-btn" type="button" aria-label="Назад">←</button>
+        <div class="chip" id="chip-gold"    title="Золото">💰 <b id="gold-value">0</b></div>
+        <div class="chip" id="chip-crystal" title="Кристаллы">💎 <b id="crystal-value">0</b></div>
+        <div class="chip" id="chip-wave"    title="Волна">🌊 <b id="wave-value">1</b></div>
+        <div class="chip" id="chip-power"   title="Мощь отряда">⚡ <b id="power-value">0</b></div>
+      </header>
+
+      <main id="arena-section">
+        <canvas id="arena"></canvas>
+      </main>
+
+      <footer id="bottom">
+        <button id="btn-heroes" class="heroes-btn" type="button">🎖️ Герои — экипировка и ранг</button>
+        <div id="hero-cards"></div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ═══════════ Оверлей поражения ═══════════ -->
+  <div id="defeat-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel defeat-panel">
+      <div class="overlay-icon">💀</div>
+      <h2>Отряд пал…</h2>
+      <p class="overlay-sub"><b id="defeat-wave">1</b> оказалось сильнее. Попробуй ещё раз!</p>
+      <button id="btn-retry" class="action-btn primary" type="button">⚔️ Повторить волну</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ Модалка «Герои» ═══════════ -->
+  <div id="heroes-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel heroes-panel">
+      <button id="heroes-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+
+      <div id="hero-tabs"></div>
+
+      <div class="hero-head">
+        <div id="hero-avatar">🛡️</div>
+        <div class="hero-head-info">
+          <div id="hero-name">—</div>
+          <div id="hero-role">—</div>
+          <div id="hero-rank-badge">Белый</div>
+        </div>
+      </div>
+
+      <div id="hero-stats"></div>
+
+      <h3 class="panel-title equip-title">Экипировка</h3>
+      <div id="equip-grid"></div>
+
+      <div class="panel-actions">
+        <button id="btn-train" class="action-btn" type="button">🏋️ Тренировать</button>
+        <button id="btn-rank-up" class="action-btn rankup" type="button">⬆️ Повысить ранг</button>
+      </div>
+
+      <h3 class="panel-title inv-title">Рюкзак</h3>
+      <div id="inventory"></div>
+      <p class="panel-hint">Нажми на предмет, чтобы надеть его на выбранного героя. Собрал все 6 — повышай ранг!</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ Модалка «Магазин» ═══════════ -->
+  <div id="shop-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel shop-panel">
+      <button id="shop-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <h2 class="panel-title big">🏪 Магазин обмена</h2>
+      <div class="shop-balances">
+        <span class="shop-balance">💎 <b id="shop-crystals">0</b></span>
+        <span class="shop-balance">🔹 <b id="shop-shards">0</b></span>
+        <span class="shop-balance">⚡ <b id="shop-energy">120/120</b></span>
+      </div>
+      <div class="shop-list">
+        <button id="shop-buy-shards" class="shop-row" type="button">
+          <span class="shop-row-ico">🔹</span>
+          <span class="shop-row-text"><b>10 осколков</b><em>обмен 20 💎</em></span>
+          <span class="shop-row-price">💎 20</span>
+        </button>
+        <button id="shop-buy-energy" class="shop-row" type="button">
+          <span class="shop-row-ico">⚡</span>
+          <span class="shop-row-text"><b>60 энергии</b><em>обмен 10 💎</em></span>
+          <span class="shop-row-price">💎 10</span>
+        </button>
+        <button id="shop-buy-box" class="shop-row" type="button">
+          <span class="shop-row-ico">🎁</span>
+          <span class="shop-row-text"><b>Таинственный ящик</b><em>случайная экипировка</em></span>
+          <span class="shop-row-price">🔹 25</span>
+        </button>
+        <div class="shop-vk-divider">Покупки за голоса ВК</div>
+        <button id="shop-buy-vk-crystals" class="shop-row shop-row-vk" type="button">
+          <span class="shop-row-ico">💎</span>
+          <span class="shop-row-text"><b>Мешок кристаллов</b><em>100 кристаллов сразу</em></span>
+          <span class="shop-row-price">🗳 5</span>
+        </button>
+        <button id="shop-buy-vk-starter" class="shop-row shop-row-vk" type="button">
+          <span class="shop-row-ico">🎒</span>
+          <span class="shop-row-text"><b>Стартовый набор героя</b><em>1000 золота + 5 🔹 + снаряжение</em></span>
+          <span class="shop-row-price">🗳 15</span>
+        </button>
+        <button id="shop-buy-vk-vip" class="shop-row shop-row-vk" type="button">
+          <span class="shop-row-ico">👑</span>
+          <span class="shop-row-text"><b>VIP-статус</b><em>золотой значок навсегда</em></span>
+          <span class="shop-row-price">🗳 30</span>
+        </button>
+      </div>
+      <div id="shop-box-result" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ Оверлей победы в стадии ═══════════ -->
+  <div id="stage-victory-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel victory-panel">
+      <div class="overlay-icon">🏆</div>
+      <h2 id="stage-victory-title">Стадия пройдена!</h2>
+      <p id="stage-victory-sub" class="overlay-sub">—</p>
+      <div id="stage-victory-loot" class="loot-grid"></div>
+      <button id="stage-victory-to-city" class="action-btn primary" type="button">🏰 В город</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ Оверлей «рекламы» ═══════════ -->
+  <div id="ad-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel ad-panel">
+      <div class="ad-screen">🎪</div>
+      <div class="ad-text">Магазин Хаоса предлагает героический сундук!</div>
+      <div class="ad-progress"><span id="ad-progress-fill"></span></div>
+      <div id="ad-left" class="ad-left">3</div>
+      <button id="ad-claim" class="action-btn primary hidden" type="button">🎁 Забрать сундук</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ Оверлей результата призыва ═══════════ -->
+  <div id="summon-result-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel summon-panel">
+      <button id="summon-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <h2 class="panel-title big">✨ Награда</h2>
+      <div id="summon-loot" class="loot-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+</body>
+</html>
