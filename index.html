@@ -11,14 +11,29 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
   <title>Хроники Хаоса — Отряд рыцаря</title>
-  <script type="module" crossorigin src="./assets/index-C4H5snzV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-w8NqPOIx.css">
+  <script type="module" crossorigin src="./assets/index-pRqpiItH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BByAbH9t.css">
 </head>
 <body>
   <div id="app">
 
     <!-- ═══════════ ЭКРАН: ЦИТАДЕЛЬ (главный хаб) ═══════════ -->
     <section id="screen-hub" class="screen active">
+      <div class="hub-stage">
+        <img src="./assets/hub-bg.png" class="hub-bg-img">
+        <svg class="hub-hitmap" viewBox="0 0 1536 864" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="z-index: 10; position: absolute; pointer-events: auto;">
+          <!-- Interactive zones -->
+          <polygon id="campaign-zone" points="45,160 430,160 430,480 45,480" class="hitmap-zone" fill="transparent" data-zone="campaign" style="pointer-events: all;" />
+          <polygon id="summon-zone" points="1030,220 1430,220 1430,480 1030,480" class="hitmap-zone" fill="transparent" data-zone="summon" style="pointer-events: all;" />
+          <polygon id="shop-zone" points="1120,480 1490,480 1490,820 1120,820" class="hitmap-zone" fill="transparent" data-zone="shop" style="pointer-events: all;" />
+          <polygon id="inventory-zone" points="450,640 610,640 610,820 450,820" class="hitmap-zone" fill="transparent" data-zone="inventory" style="pointer-events: all;" />
+          <polygon id="heroes-zone" points="640,640 860,640 860,820 640,820" class="hitmap-zone" fill="transparent" data-zone="heroes" style="pointer-events: all;" />
+          <polygon id="equipment-zone" points="480,500 1030,500 1030,680 480,680" class="hitmap-zone" fill="transparent" data-zone="equipment" style="pointer-events: all;" />
+          <polygon id="loot-zone" points="15,480 390,480 390,820 15,820" class="hitmap-zone" fill="transparent" data-zone="loot" style="pointer-events: all;" />
+        </svg>
+      </div>
+      
+      <!-- Canvas for background animation -->
       <canvas id="hub-canvas"></canvas>
 
       <header class="hub-top">
@@ -45,26 +60,7 @@
         </div>
       </header>
 
-      <div id="hub-zones">
-        <button id="zone-portal" class="hub-zone zone-portal" type="button">
-          <span class="zone-ring"></span>
-          <span class="zone-label">⚔️ Кампания</span>
-        </button>
-        <button id="zone-altar" class="hub-zone zone-altar" type="button">
-          <span class="zone-ring"></span>
-          <span class="zone-label">🎁 Призыв героев</span>
-        </button>
-        <button id="zone-shop" class="hub-zone zone-shop" type="button">
-          <span class="zone-ring"></span>
-          <span class="zone-label">🏪 Магазин</span>
-        </button>
-      </div>
 
-      <!-- Интерактивная кнопка "Герои" рядом с героями -->
-      <button id="hub-btn-heroes" class="hub-zone hub-zone-heroes" type="button">
-        <span class="zone-ring"></span>
-        <span class="zone-label">🎖️ Герои</span>
-      </button>
     </section>
 
     <!-- ═══════════ ЭКРАН: КАМПАНИЯ ═══════════ -->
@@ -255,6 +251,43 @@
       <button id="summon-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
       <h2 class="panel-title big">✨ Награда</h2>
       <div id="summon-loot" class="loot-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ Модалка «Инвентарь» ═══════════ -->
+  <div id="inventory-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel inventory-panel">
+      <button id="inventory-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <h2 class="panel-title big">🎒 Рюкзак</h2>
+      <div id="inventory-list"></div>
+      <div class="inventory-actions">
+        <button id="inventory-sell-btn" class="action-btn" type="button">💰 Продать за золото</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ Модалка «Экипировка / Кузница» ═══════════ -->
+  <div id="equipment-modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-panel equipment-panel">
+      <button id="equipment-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <h2 class="panel-title big">⚔️ Экипировка / Кузница</h2>
+      
+      <div class="equipment-hero-select">
+        <span>Выбрать героя:</span>
+        <div id="equipment-heroes-tabs"></div>
+      </div>
+
+      <div class="equipment-slots-grid" id="equipment-slots-grid">
+        <!-- Слоты экипировки будут добавлены здесь -->
+      </div>
+
+      <div class="equipment-items-grid" id="equipment-items-grid">
+        <!-- Вещи для экипировки будут добавлены здесь -->
+      </div>
+
+      <div class="equipment-actions">
+        <button id="equipment-merge-btn" class="action-btn" type="button">🔄 Слить 2 предмета</button>
+      </div>
     </div>
   </div>
 
