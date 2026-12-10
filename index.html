@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
   <title>Хроники Хаоса — Отряд рыцаря</title>
-  <script type="module" crossorigin src="./assets/index-pRqpiItH.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BByAbH9t.css">
+  <script type="module" crossorigin src="./assets/index-C1AWh4Ki.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-0OlLRYIo.css">
 </head>
 <body>
   <div id="app">
@@ -26,13 +26,13 @@
           <polygon id="campaign-zone" points="45,160 430,160 430,480 45,480" class="hitmap-zone" fill="transparent" data-zone="campaign" style="pointer-events: all;" />
           <polygon id="summon-zone" points="1030,220 1430,220 1430,480 1030,480" class="hitmap-zone" fill="transparent" data-zone="summon" style="pointer-events: all;" />
           <polygon id="shop-zone" points="1120,480 1490,480 1490,820 1120,820" class="hitmap-zone" fill="transparent" data-zone="shop" style="pointer-events: all;" />
-          <polygon id="inventory-zone" points="450,640 610,640 610,820 450,820" class="hitmap-zone" fill="transparent" data-zone="inventory" style="pointer-events: all;" />
+          <polygon id="inventory-zone" points="438,660 455,660 480,645 610,645 635,660 650,700 650,805 625,825 455,825 430,805 430,700" class="hitmap-zone" fill="transparent" data-zone="inventory" style="pointer-events: all;" />
           <polygon id="heroes-zone" points="640,640 860,640 860,820 640,820" class="hitmap-zone" fill="transparent" data-zone="heroes" style="pointer-events: all;" />
-          <polygon id="equipment-zone" points="480,500 1030,500 1030,680 480,680" class="hitmap-zone" fill="transparent" data-zone="equipment" style="pointer-events: all;" />
-          <polygon id="loot-zone" points="15,480 390,480 390,820 15,820" class="hitmap-zone" fill="transparent" data-zone="loot" style="pointer-events: all;" />
+          <polygon id="equipment-zone" points="885,660 905,645 1080,645 1105,665 1105,805 1080,825 905,825 880,805 880,700" class="hitmap-zone" fill="transparent" data-zone="equipment" style="pointer-events: all;" />
+          <polygon id="loot-zone" points="32,468 275,468 300,490 300,555 285,578 302,600 302,750 278,775 38,775 15,750 15,590 30,570 15,545 15,495" class="hitmap-zone" fill="transparent" data-zone="loot" style="pointer-events: all;" />
         </svg>
       </div>
-      
+
       <!-- Canvas for background animation -->
       <canvas id="hub-canvas"></canvas>
 
@@ -64,22 +64,45 @@
     </section>
 
     <!-- ═══════════ ЭКРАН: КАМПАНИЯ ═══════════ -->
-    <section id="screen-campaign" class="screen">
-      <header class="screen-header">
-        <button id="campaign-back" class="back-btn" type="button" aria-label="В город">←</button>
-        <div class="screen-title">
-          <b>Глава 1 · Земли Хаоса</b>
-          <span id="campaign-progress" class="screen-title-sub">0 / 8</span>
+    <section id="screen-campaign" class="screen campaign-screen">
+      <header class="campaign-topbar">
+        <button id="campaign-back" class="campaign-back" type="button" aria-label="В город">❮</button>
+        <div class="campaign-title-plaque">
+          <span class="campaign-chapter">ГЛАВА 1</span>
+          <b>Земли Хаоса</b>
+          <span id="campaign-progress" class="campaign-progress">0 / 8</span>
         </div>
-        <button id="campaign-freeplay" class="freeplay-btn" type="button" title="Свободный бой">🌊</button>
+        <div class="campaign-resources">
+          <div class="campaign-resource">⚡ <b id="campaign-energy">120/120</b></div>
+          <div class="campaign-resource">🪙 <b id="campaign-gold">—</b></div>
+          <div class="campaign-resource">💎 <b id="campaign-crystals">—</b></div>
+        </div>
+        <button id="campaign-freeplay" class="campaign-help" type="button" title="Свободный бой">?</button>
       </header>
 
-      <div id="campaign-map"></div>
-
-      <div class="campaign-bottom">
-        <div id="stage-detail"></div>
-        <button id="btn-fight" class="action-btn primary big" type="button">⚔️ В бой!</button>
+      <div id="campaign-map" class="campaign-map">
+        <div class="campaign-map-vignette"></div>
+        <div class="campaign-side-arrow campaign-side-left" aria-hidden="true">❮</div>
+        <div class="campaign-side-arrow campaign-side-right" aria-hidden="true">❯</div>
+        <div class="campaign-region-caption">ПУТЬ РЫЦАРЯ · ГЛАВА I</div>
       </div>
+
+      <footer class="campaign-footer">
+        <div class="campaign-chapter-reward">
+          <div class="chapter-chest-icon">🎁</div>
+          <div><b>Награды главы</b><small>За прохождение этапов</small></div>
+        </div>
+        <div class="campaign-star-track">
+          <div class="campaign-star-total"><span>★</span><b id="campaign-star-count">0/24</b></div>
+          <div class="campaign-milestones">
+            <div class="campaign-milestone" data-milestone="8"><span class="milestone-chest">🎁</span><b>8 ★</b></div>
+            <div class="campaign-milestone" data-milestone="16"><span class="milestone-chest">🎁</span><b>16 ★</b></div>
+            <div class="campaign-milestone" data-milestone="24"><span class="milestone-chest">👑</span><b>24 ★</b></div>
+          </div>
+        </div>
+        <div class="campaign-selected-detail" id="stage-detail"></div>
+        <button id="btn-fight" class="campaign-fight" type="button">⚔ В бой!</button>
+      </footer>
     </section>
 
     <!-- ═══════════ ЭКРАН: ПРИЗЫВ ═══════════ -->
@@ -287,6 +310,30 @@
 
       <div class="equipment-actions">
         <button id="equipment-merge-btn" class="action-btn" type="button">🔄 Слить 2 предмета</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Пассивный сундук с накоплением золота -->
+  <div id="idle-chest-modal" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="idle-chest-title">
+    <div class="overlay-panel idle-chest-panel">
+      <button id="idle-chest-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
+      <div class="idle-chest-content">
+        <div class="idle-chest-kicker">СОКРОВИЩНИЦА ЦИТАДЕЛИ</div>
+        <h2 id="idle-chest-title">Сундук добычи</h2>
+        <p class="idle-chest-description">Золото накапливается, даже когда вас нет в игре</p>
+        <div class="chest-wow-stage" id="chest-wow-stage" aria-hidden="true">
+          <div class="chest-aura"></div>
+          <div class="chest-rays"></div>
+          <img class="chest-art-img" src="./assets/idle-chest-hero.png" alt="">
+          <div class="chest-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="chest-burst"></div>
+        </div>
+        <div class="idle-chest-reward"><span>💰</span><strong id="idle-chest-amount">0</strong><small>золота</small></div>
+        <div class="idle-chest-progress"><span id="idle-chest-progress-fill"></span></div>
+        <div class="idle-chest-limit">Лимит: 1 200 золота · накопление до 12 часов</div>
+        <div id="idle-chest-timer" class="idle-chest-timer">До следующего золота: 00:36</div>
+        <button id="idle-chest-claim" class="action-btn primary idle-chest-claim" type="button" disabled>Пока нет награды</button>
       </div>
     </div>
   </div>
