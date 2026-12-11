@@ -11,8 +11,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>⚔️</text></svg>" />
   <title>Хроники Хаоса — Отряд рыцаря</title>
-  <script type="module" crossorigin src="./assets/index-BnP2z0B_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-afwh-fff.css">
+  <script type="module" crossorigin src="./assets/index-Jf0IspMZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CxxPniI-.css">
 </head>
 <body>
   <div id="app">
@@ -36,29 +36,7 @@
       <!-- Canvas for background animation -->
       <canvas id="hub-canvas"></canvas>
 
-      <header class="hub-top">
-        <div class="hub-player">
-          <div class="hub-avatar">👑</div>
-          <div class="hub-player-info">
-            <div class="hub-player-name">
-              <b id="hub-name">Платон</b>
-              <span id="hub-vip" class="vip-badge">VIP 0</span>
-            </div>
-            <div class="hub-player-sub">
-              Уровень <b id="hub-level">1</b> · ⚡ Мощь <b id="hub-power">0</b>
-            </div>
-          </div>
-        </div>
-        <div class="hub-currencies">
-          <div class="hub-chip" title="Золото">💰 <b id="hub-gold-value">0</b></div>
-          <div class="hub-chip" title="Кристаллы">💎 <b id="hub-crystal-value">0</b></div>
-          <div class="hub-chip" title="Осколки">🔹 <b id="hub-shard-value">0</b></div>
-          <div class="hub-chip hub-energy-chip" title="Энергия">
-            ⚡ <b id="hub-energy-value">120/120</b>
-            <span class="energy-bar"><span id="hub-energy-fill"></span></span>
-          </div>
-        </div>
-      </header>
+
 
 
     </section>
@@ -71,11 +49,6 @@
           <span class="campaign-chapter">ГЛАВА 1</span>
           <b>Земли Хаоса</b>
           <span id="campaign-progress" class="campaign-progress">0 / 8</span>
-        </div>
-        <div class="campaign-resources">
-          <div class="campaign-resource">⚡ <b id="campaign-energy">120/120</b></div>
-          <div class="campaign-resource">🪙 <b id="campaign-gold">—</b></div>
-          <div class="campaign-resource">💎 <b id="campaign-crystals">—</b></div>
         </div>
         <button id="campaign-freeplay" class="campaign-help" type="button" title="Свободный бой">?</button>
       </header>
@@ -120,7 +93,7 @@
           <span id="normal-chest-sub" class="chest-sub">500 золота или бесплатно раз в минуту</span>
           <div class="chest-actions">
             <button id="normal-free-btn" class="action-btn small" type="button">🎁 Бесплатно</button>
-            <button id="normal-gold-btn" class="action-btn small" type="button">💰 500</button>
+            <button id="normal-gold-btn" class="action-btn small" type="button"><img class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""> 500</button>
           </div>
         </div>
 
@@ -129,7 +102,7 @@
           <b class="chest-title">Героический сундук</b>
           <span id="heroic-chest-sub" class="chest-sub">50 кристаллов или «реклама»</span>
           <div class="chest-actions">
-            <button id="heroic-crystal-btn" class="action-btn small" type="button">💎 50</button>
+            <button id="heroic-crystal-btn" class="action-btn small" type="button"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 50</button>
             <button id="heroic-ad-btn" class="action-btn small" type="button">📺 Реклама</button>
           </div>
         </div>
@@ -138,12 +111,9 @@
 
     <!-- ═══════════ ЭКРАН: БОЙ ═══════════ -->
     <section id="screen-battle" class="screen">
-      <header id="hud">
+      <header id="hud" class="battle-secondary-header">
         <button id="btn-back-city" class="back-btn" type="button" aria-label="Назад">←</button>
-        <div class="chip" id="chip-gold"    title="Золото">💰 <b id="gold-value">0</b></div>
-        <div class="chip" id="chip-crystal" title="Кристаллы">💎 <b id="crystal-value">0</b></div>
-        <div class="chip" id="chip-wave"    title="Волна">🌊 <b id="wave-value">1</b></div>
-        <div class="chip" id="chip-power"   title="Мощь отряда">⚡ <b id="power-value">0</b></div>
+        <div class="chip" id="chip-wave" title="Волна">🌊 <b id="wave-value">1</b></div>
       </header>
 
       <main id="arena-section">
@@ -205,20 +175,20 @@
       <button id="shop-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
       <h2 class="panel-title big">🏪 Магазин обмена</h2>
       <div class="shop-balances">
-        <span class="shop-balance">💎 <b id="shop-crystals">0</b></span>
+        <span class="shop-balance"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> <b id="shop-crystals">0</b></span>
         <span class="shop-balance">🔹 <b id="shop-shards">0</b></span>
-        <span class="shop-balance">⚡ <b id="shop-energy">120/120</b></span>
+        <span class="shop-balance"><img class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""> <b id="shop-energy">120/120</b></span>
       </div>
       <div class="shop-list">
         <button id="shop-buy-shards" class="shop-row" type="button">
           <span class="shop-row-ico">🔹</span>
-          <span class="shop-row-text"><b>10 осколков</b><em>обмен 20 💎</em></span>
-          <span class="shop-row-price">💎 20</span>
+          <span class="shop-row-text"><b>10 осколков</b><em>обмен 20 <img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
+          <span class="shop-row-price"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 20</span>
         </button>
         <button id="shop-buy-energy" class="shop-row" type="button">
-          <span class="shop-row-ico">⚡</span>
-          <span class="shop-row-text"><b>60 энергии</b><em>обмен 10 💎</em></span>
-          <span class="shop-row-price">💎 10</span>
+          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""></span>
+          <span class="shop-row-text"><b>60 энергии</b><em>обмен 10 <img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
+          <span class="shop-row-price"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 10</span>
         </button>
         <button id="shop-buy-box" class="shop-row" type="button">
           <span class="shop-row-ico">🎁</span>
@@ -227,7 +197,7 @@
         </button>
         <div class="shop-vk-divider">Покупки за голоса ВК</div>
         <button id="shop-buy-vk-crystals" class="shop-row shop-row-vk" type="button">
-          <span class="shop-row-ico">💎</span>
+          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></span>
           <span class="shop-row-text"><b>Мешок кристаллов</b><em>100 кристаллов сразу</em></span>
           <span class="shop-row-price">🗳 5</span>
         </button>
@@ -237,7 +207,7 @@
           <span class="shop-row-price">🗳 15</span>
         </button>
         <button id="shop-buy-vk-vip" class="shop-row shop-row-vk" type="button">
-          <span class="shop-row-ico">👑</span>
+          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/vip-crest.png" alt=""></span>
           <span class="shop-row-text"><b>VIP-статус</b><em>золотой значок навсегда</em></span>
           <span class="shop-row-price">🗳 30</span>
         </button>
@@ -329,7 +299,7 @@
           <div class="chest-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="chest-burst"></div>
         </div>
-        <div class="idle-chest-reward"><span>💰</span><strong id="idle-chest-amount">0</strong><small>золота</small></div>
+        <div class="idle-chest-reward"><span><img class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""></span><strong id="idle-chest-amount">0</strong><small>золота</small></div>
         <div class="idle-chest-progress"><span id="idle-chest-progress-fill"></span></div>
         <div class="idle-chest-limit">Лимит: 1 200 золота · накопление до 12 часов</div>
         <div id="idle-chest-timer" class="idle-chest-timer">До следующего золота: 00:36</div>
