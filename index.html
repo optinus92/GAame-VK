@@ -7,7 +7,7 @@
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
   />
   <meta name="theme-color" content="#05132b" />
-  <link rel="preload" as="image" href="./assets/splash-bg.png" fetchpriority="high">
+
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/png" href="./assets/icon-32.png">
@@ -15,12 +15,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&amp;family=Rubik:wght@400;500;700&amp;display=swap">
   <title>Герои Цитадели</title>
-  <script type="module" crossorigin src="./assets/index-DL2f-fWZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DX00fOha.css">
+  <script type="module" crossorigin src="./assets/index-tTwZUB3I.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BsE_f2Rz.css">
 </head>
 <body class="is-booting">
   <div id="boot-loader" role="status" aria-label="Загрузка игры">
-    <img id="boot-art" src="./assets/splash-bg.png" alt="" fetchpriority="high">
+    <picture>
+      <source type="image/webp" srcset="./assets/splash-bg.webp">
+      <img id="boot-art" src="./assets/splash-bg.png" alt="" fetchpriority="high">
+    </picture>
+    <picture id="hub-landscape" hidden>
+      <source type="image/webp" srcset="./assets/hub-panorama.webp">
+      <img src="./assets/hub-panorama.png" class="hub-bg-img" alt="" fetchpriority="high" draggable="false">
+    </picture>
     <div class="boot-status">
       <h1>Герои Цитадели</h1>
       <div class="boot-track">
@@ -38,7 +45,7 @@
     <!-- ═══════════ ЭКРАН: ЦИТАДЕЛЬ (главный хаб) ═══════════ -->
     <section id="screen-hub" class="screen active">
       <div class="hub-stage">
-        <img src="./assets/hub-panorama.png" class="hub-bg-img" alt="" hidden fetchpriority="high" draggable="false">
+
         <svg class="hub-hitmap" viewBox="0 0 1536 864" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="z-index: 10; position: absolute; pointer-events: auto;">
           <!-- Interactive zones -->
           <polygon id="campaign-zone" points="45,160 430,160 430,480 45,480" class="hitmap-zone" fill="transparent" data-zone="campaign" style="pointer-events: all;" />
@@ -88,13 +95,13 @@
         <div class="chapter-road">
           <div class="chapter-rail"><i id="chapter-fill"></i></div>
           <button type="button" class="campaign-milestone" data-milestone="12" disabled>
-            <img src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>12 ★</b>
+            <img loading="lazy" src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>12 ★</b>
           </button>
           <button type="button" class="campaign-milestone" data-milestone="24" disabled>
-            <img src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>24 ★</b>
+            <img loading="lazy" src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>24 ★</b>
           </button>
           <button type="button" class="campaign-milestone" data-milestone="36" disabled>
-            <img src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>36 ★</b>
+            <img loading="lazy" src="./assets/loot-chest.png" alt=""><span class="seal"></span><b>36 ★</b>
           </button>
         </div>
       </footer>
@@ -115,7 +122,7 @@
           <span id="normal-chest-sub" class="chest-sub">500 золота или бесплатно раз в минуту</span>
           <div class="chest-actions">
             <button id="normal-free-btn" class="action-btn small" type="button">🎁 Бесплатно</button>
-            <button id="normal-gold-btn" class="action-btn small" type="button"><img class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""> 500</button>
+            <button id="normal-gold-btn" class="action-btn small" type="button"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""> 500</button>
           </div>
         </div>
 
@@ -124,7 +131,7 @@
           <b class="chest-title">Героический сундук</b>
           <span id="heroic-chest-sub" class="chest-sub">50 кристаллов или «реклама»</span>
           <div class="chest-actions">
-            <button id="heroic-crystal-btn" class="action-btn small" type="button"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 50</button>
+            <button id="heroic-crystal-btn" class="action-btn small" type="button"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 50</button>
             <button id="heroic-ad-btn" class="action-btn small" type="button">📺 Реклама</button>
           </div>
         </div>
@@ -174,9 +181,9 @@
       <h2 id="loss-title">Поражение</h2>
       <p class="overlay-sub" id="defeat-wave"></p>
       <div class="result-team" aria-label="Отряд">
-        <span><img src="./assets/hero1.png" alt="Сэр Гарет"></span>
-        <span><img src="./assets/hero2.png" alt="Элара"></span>
-        <span><img src="./assets/hero3.png" alt="Мираэль"></span>
+
+
+
       </div>
       <footer class="result-actions">
         <button id="btn-retry" class="action-btn primary" type="button">Повторить волну</button>
@@ -222,39 +229,39 @@
       <button id="shop-close" class="modal-close" type="button" aria-label="Закрыть">✕</button>
       <h2 class="panel-title big">🏪 Магазин обмена</h2>
       <div class="shop-balances">
-        <span class="shop-balance"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> <b id="shop-crystals">0</b></span>
-        <span class="shop-balance"><img class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> <b id="shop-shards">0</b></span>
-        <span class="shop-balance"><img class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""> <b id="shop-energy">120/120</b></span>
+        <span class="shop-balance"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> <b id="shop-crystals">0</b></span>
+        <span class="shop-balance"><img loading="lazy" class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> <b id="shop-shards">0</b></span>
+        <span class="shop-balance"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""> <b id="shop-energy">120/120</b></span>
       </div>
       <div class="shop-list">
         <button id="shop-buy-shards" class="shop-row" type="button">
-          <span class="shop-row-ico"><img class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"></span>
-          <span class="shop-row-text"><b>10 осколков</b><em>обмен 20 <img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
-          <span class="shop-row-price"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 20</span>
+          <span class="shop-row-ico"><img loading="lazy" class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"></span>
+          <span class="shop-row-text"><b>10 осколков</b><em>обмен 20 <img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
+          <span class="shop-row-price"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 20</span>
         </button>
         <button id="shop-buy-energy" class="shop-row" type="button">
-          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""></span>
-          <span class="shop-row-text"><b>60 энергии</b><em>обмен 10 <img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
-          <span class="shop-row-price"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 10</span>
+          <span class="shop-row-ico"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-energy.png" alt=""></span>
+          <span class="shop-row-text"><b>60 энергии</b><em>обмен 10 <img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></em></span>
+          <span class="shop-row-price"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""> 10</span>
         </button>
         <button id="shop-buy-box" class="shop-row" type="button">
           <span class="shop-row-ico">🎁</span>
           <span class="shop-row-text"><b>Таинственный ящик</b><em>случайная экипировка</em></span>
-          <span class="shop-row-price"><img class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> 25</span>
+          <span class="shop-row-price"><img loading="lazy" class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> 25</span>
         </button>
         <div class="shop-vk-divider">Покупки за голоса ВК</div>
         <button id="shop-buy-vk-crystals" class="shop-row shop-row-vk" type="button">
-          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></span>
+          <span class="shop-row-ico"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-crystal.png" alt=""></span>
           <span class="shop-row-text"><b>Мешок кристаллов</b><em>100 кристаллов сразу</em></span>
           <span class="shop-row-price">🗳 5</span>
         </button>
         <button id="shop-buy-vk-starter" class="shop-row shop-row-vk" type="button">
           <span class="shop-row-ico">🎒</span>
-          <span class="shop-row-text"><b>Стартовый набор героя</b><em>1000 золота + 5 <img class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> + снаряжение</em></span>
+          <span class="shop-row-text"><b>Стартовый набор героя</b><em>1000 золота + 5 <img loading="lazy" class="shard-icon" src="./assets/calendar-shards-CBjoySjd.png" alt="Осколки"> + снаряжение</em></span>
           <span class="shop-row-price">🗳 15</span>
         </button>
         <button id="shop-buy-vk-vip" class="shop-row shop-row-vk" type="button">
-          <span class="shop-row-ico"><img class="ui-currency-inline" src="./assets/ui/vip-crest.png" alt=""></span>
+          <span class="shop-row-ico"><img loading="lazy" class="ui-currency-inline" src="./assets/ui/vip-crest.png" alt=""></span>
           <span class="shop-row-text"><b>VIP-статус</b><em>золотой значок навсегда</em></span>
           <span class="shop-row-price">🗳 30</span>
         </button>
@@ -281,9 +288,9 @@
       <h2 id="stage-victory-title">Победа!</h2>
       <p id="stage-victory-sub" class="overlay-sub"></p>
       <div class="result-team" aria-label="Отряд">
-        <span><img src="./assets/hero1.png" alt="Сэр Гарет"></span>
-        <span><img src="./assets/hero2.png" alt="Элара"></span>
-        <span><img src="./assets/hero3.png" alt="Мираэль"></span>
+
+
+
       </div>
       <div id="stage-victory-loot" class="loot-grid" aria-label="Награды"></div>
       <footer class="result-actions">
@@ -341,11 +348,11 @@
         <div class="chest-wow-stage" id="chest-wow-stage" aria-hidden="true">
           <div class="chest-aura"></div>
           <div class="chest-rays"></div>
-          <img class="chest-art-img" src="./assets/idle-chest-hero.png" alt="">
+          <img loading="lazy" class="chest-art-img" src="./assets/idle-chest-hero.png" alt="">
           <div class="chest-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="chest-burst"></div>
         </div>
-        <div class="idle-chest-reward"><span><img class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""></span><strong id="idle-chest-amount">0</strong><small>золота</small></div>
+        <div class="idle-chest-reward"><span><img loading="lazy" class="ui-currency-inline" src="./assets/ui/icon-gold.png" alt=""></span><strong id="idle-chest-amount">0</strong><small>золота</small></div>
         <div class="idle-chest-progress"><span id="idle-chest-progress-fill"></span></div>
         <div class="idle-chest-limit">Время накопления зависит от VIP</div>
         <div id="idle-chest-timer" class="idle-chest-timer"></div>
